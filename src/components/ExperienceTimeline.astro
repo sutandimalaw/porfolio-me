@@ -1,0 +1,72 @@
+---
+import { experiences, type Experience } from '../data/experience';
+import Badge from './Badge.astro';
+
+interface Props {
+  items?: Experience[];
+  detailed?: boolean;
+}
+
+const { items = experiences, detailed = false } = Astro.props;
+---
+
+<ol class="timeline">
+  {items.map((item, index) => (
+    <li>
+      <div class="timeline-marker" aria-hidden="true"><span></span></div>
+      <div class="timeline-meta">
+        <span class="index">0{index + 1}</span>
+        <p>{item.period}</p>
+      </div>
+      <article>
+        <p class="company">{item.company}</p>
+        <h3 class="display-type">{item.role}</h3>
+        {item.project && <p class="project">{item.project}</p>}
+        <p class="description">{item.description}</p>
+        {detailed && (
+          <>
+            <ul class="responsibilities">
+              {item.responsibilities.map((responsibility) => <li>{responsibility}</li>)}
+            </ul>
+            {item.achievements.length > 0 && (
+              <div class="achievements">
+                <p>Selected achievements</p>
+                <ul>{item.achievements.map((achievement) => <li>{achievement}</li>)}</ul>
+              </div>
+            )}
+          </>
+        )}
+        <div class="stack">{item.techStack.map((tech) => <Badge tone="outline">{tech}</Badge>)}</div>
+      </article>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline > li { display: grid; gap: 1.25rem; grid-template-columns: 1.2rem 1fr; padding-bottom: 4rem; position: relative; }
+  .timeline-marker { display: flex; justify-content: center; position: relative; }
+  .timeline-marker::after { background: var(--color-border); content: ''; inset: 1rem auto -4rem; position: absolute; width: 1px; }
+  .timeline > li:last-child .timeline-marker::after { display: none; }
+  .timeline-marker span { background: var(--color-accent); border: 5px solid var(--color-bg); border-radius: 50%; box-shadow: 0 0 0 1px var(--color-primary); height: 1rem; margin-top: 0.15rem; position: relative; width: 1rem; z-index: 1; }
+  .timeline-meta { display: none; }
+  article { min-width: 0; }
+  .company, .project { color: var(--color-accent); font-size: 0.7rem; font-weight: 750; letter-spacing: 0.1em; margin-bottom: 0.65rem; text-transform: uppercase; }
+  h3 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.05; margin-bottom: 1rem; }
+  .project { color: var(--color-muted); }
+  .description { color: var(--color-muted); max-width: 47rem; }
+  .responsibilities, .achievements ul { color: var(--color-muted); padding-left: 1.2rem; }
+  .responsibilities li + li, .achievements li + li { margin-top: 0.55rem; }
+  .achievements { background: color-mix(in srgb, var(--color-secondary) 50%, white); border-left: 3px solid var(--color-primary); margin-block: 1.5rem; padding: 1.2rem 1.35rem; }
+  .achievements > p { font-size: 0.7rem; font-weight: 760; letter-spacing: .1em; text-transform: uppercase; }
+  .achievements ul { margin-bottom: 0; }
+  .stack { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.4rem; }
+  @media (min-width: 768px) {
+    .timeline > li { gap: 2rem; grid-template-columns: 8rem 1.2rem minmax(0, 1fr); }
+    .timeline-meta { display: block; grid-column: 1; grid-row: 1; }
+    .timeline-meta .index { color: var(--color-muted); font-family: var(--font-display); font-size: .78rem; }
+    .timeline-meta p { color: var(--color-muted); font-size: .72rem; line-height: 1.5; margin-top: .5rem; }
+    .timeline-marker { grid-column: 2; grid-row: 1; }
+    article { grid-column: 3; grid-row: 1; }
+  }
+</style>

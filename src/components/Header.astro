@@ -1,0 +1,63 @@
+---
+import Container from './Container.astro';
+import { navigation, site } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header class="site-header">
+  <Container class="header-inner">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <span>{site.shortName}</span>
+      <small>Frontend Engineering</small>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <ul>
+        {navigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <details class="mobile-menu">
+      <summary aria-label="Open navigation">Menu</summary>
+      <nav aria-label="Mobile navigation">
+        <ul>
+          {navigation.map((item, index) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                <span>0{index + 1}</span>{item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </Container>
+</header>
+
+<style>
+  .site-header { background: color-mix(in srgb, var(--color-bg) 88%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent); position: sticky; top: 0; z-index: 30; backdrop-filter: blur(16px); }
+  :global(.header-inner) { align-items: center; display: flex; justify-content: space-between; min-height: 5rem; }
+  .brand { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
+  .brand > span { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: -0.03em; }
+  .brand small { color: var(--color-muted); font-size: 0.58rem; letter-spacing: 0.14em; margin-top: 0.42rem; text-transform: uppercase; }
+  .desktop-nav { display: none; }
+  .desktop-nav ul, .mobile-menu ul { list-style: none; margin: 0; padding: 0; }
+  .desktop-nav ul { align-items: center; display: flex; gap: 2rem; }
+  .desktop-nav a { color: var(--color-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; padding-block: 1rem; text-decoration: none; text-transform: uppercase; }
+  .desktop-nav a:hover, .desktop-nav a[aria-current='page'] { color: var(--color-text); }
+  .desktop-nav a[aria-current='page'] { border-bottom: 1px solid var(--color-accent); }
+  .mobile-menu { position: relative; }
+  .mobile-menu summary { border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; font-size: 0.7rem; font-weight: 750; letter-spacing: 0.1em; list-style: none; padding: 0.7rem 0.9rem; text-transform: uppercase; }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu nav { background: var(--color-card); border: 1px solid var(--color-border); border-radius: 1rem; box-shadow: var(--shadow-soft); min-width: 16rem; padding: 0.65rem; position: absolute; right: 0; top: calc(100% + 0.75rem); }
+  .mobile-menu a { align-items: center; border-radius: 0.65rem; display: flex; font-family: var(--font-display); font-size: 1.3rem; gap: 1rem; padding: 0.8rem; text-decoration: none; }
+  .mobile-menu a span { color: var(--color-muted); font-family: var(--font-body); font-size: 0.62rem; letter-spacing: 0.08em; }
+  .mobile-menu a:hover, .mobile-menu a[aria-current='page'] { background: var(--color-bg); }
+  @media (min-width: 768px) { .desktop-nav { display: block; } .mobile-menu { display: none; } }
+</style>

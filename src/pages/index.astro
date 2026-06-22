@@ -1,0 +1,146 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import SkillGroup from '../components/SkillGroup.astro';
+import CTASection from '../components/CTASection.astro';
+import { site, strengths } from '../data/site';
+import { skillGroups } from '../data/skills';
+
+const featuredProjects = (await getCollection('projects'))
+  .filter((project) => project.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <Container>
+      <div class="hero-rule reveal"><span>Portfolio / 2026</span><span>Bekasi — Indonesia</span></div>
+      <div class="hero-grid">
+        <div class="hero-copy reveal reveal-delay-1">
+          <Badge>Senior Frontend Engineer</Badge>
+          <h1 class="display-type">Engineering clarity for <em>complex products.</em></h1>
+          <p>{site.hero}</p>
+          <div class="hero-actions print-hidden">
+            <Button href="/resume">View resume</Button>
+            <Button href="/projects" variant="secondary">See projects</Button>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal reveal-delay-2" aria-label="Career snapshot">
+          <p class="panel-kicker">Sutandi Azhari / Profile</p>
+          <blockquote>“I build scalable, maintainable, and high-performance web applications for enterprise products.”</blockquote>
+          <dl>
+            <div><dt>Experience</dt><dd>8+ Years</dd></div>
+            <div><dt>Positioning</dt><dd>Lead Frontend</dd></div>
+            <div><dt>Specialty</dt><dd>React + TypeScript</dd></div>
+            <div><dt>Focus</dt><dd>Enterprise Web Apps</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <a class="scroll-cue reveal reveal-delay-3" href="#summary">Scroll to explore <span aria-hidden="true">↓</span></a>
+    </Container>
+  </section>
+
+  <section class="career-summary section-space" id="summary">
+    <Container>
+      <div class="summary-grid">
+        <p class="eyebrow">What I do</p>
+        <div>
+          <h2 class="display-type">Frontend engineering for complex business applications.</h2>
+          <p>I specialize in building maintainable frontend systems for large-scale products, especially enterprise platforms with complex forms, data tables, dashboards, permissions, and business workflows.</p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="section-space strengths-section">
+    <Container>
+      <SectionHeading number="01" eyebrow="Capabilities" title="Built for complexity. Grounded in clarity." intro="Senior engineering is not only about shipping code. It is about creating structure that helps products and teams keep moving." />
+      <div class="strength-grid">
+        {strengths.map((strength) => (
+          <article>
+            <span>{strength.number}</span>
+            <h3 class="display-type">{strength.title}</h3>
+            <p>{strength.description}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="section-space projects-section">
+    <Container>
+      <SectionHeading number="02" eyebrow="Selected work" title="Products shaped around real operational needs." intro="A selection of enterprise, community, and engineering work across frontend leadership and full-stack product building." />
+      <div class="projects-grid">
+        {featuredProjects.map((project, index) => <ProjectCard {project} index={index + 1} />)}
+      </div>
+      <div class="section-action"><Button href="/projects" variant="text">Explore all projects</Button></div>
+    </Container>
+  </section>
+
+  <section class="section-space experience-section">
+    <Container>
+      <SectionHeading number="03" eyebrow="Experience" title="From product delivery to frontend leadership." intro="Experience across automotive enterprise systems, fintech products, and cross-functional software delivery." />
+      <div class="timeline-wrap"><ExperienceTimeline /></div>
+      <div class="section-action"><Button href="/resume" variant="text">View full resume</Button></div>
+    </Container>
+  </section>
+
+  <section class="section-space stack-section">
+    <Container>
+      <SectionHeading number="04" eyebrow="Toolkit" title="A practical stack for modern product teams." />
+      <div class="skills-grid">
+        {skillGroups.map((group) => <SkillGroup {group} />)}
+      </div>
+    </Container>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .hero { min-height: calc(100svh - 5rem); overflow: hidden; padding-block: clamp(2rem, 5vw, 4rem); position: relative; }
+  .hero-rule { border-bottom: 1px solid var(--color-primary); color: var(--color-muted); display: flex; font-size: .62rem; justify-content: space-between; letter-spacing: .13em; padding-bottom: .85rem; text-transform: uppercase; }
+  .hero-grid { display: grid; gap: clamp(3rem, 7vw, 7rem); padding-block: clamp(3.5rem, 8vw, 7rem) 2.5rem; }
+  .hero-copy { align-self: center; }
+  .hero-copy h1 { font-size: clamp(4rem, 10vw, 9.2rem); line-height: .84; margin: 1.7rem 0 2rem; max-width: 9.5ch; }
+  .hero-copy h1 em { color: var(--color-accent); font-weight: 400; }
+  .hero-copy > p { color: var(--color-muted); font-size: clamp(1rem, 1.8vw, 1.22rem); max-width: 39rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+  .hero-panel { align-self: end; background: var(--color-card); border: 1px solid var(--color-border); border-radius: 1rem; box-shadow: var(--shadow-soft); padding: clamp(1.4rem, 3vw, 2rem); position: relative; }
+  .hero-panel::before { background: var(--color-primary); content: ''; height: .45rem; left: 1.4rem; position: absolute; right: 1.4rem; top: -.25rem; }
+  .panel-kicker { color: var(--color-accent); font-size: .65rem; font-weight: 760; letter-spacing: .11em; text-transform: uppercase; }
+  blockquote { font-family: var(--font-display); font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.15; margin: 2.5rem 0 3rem; }
+  dl { border-top: 1px solid var(--color-border); margin: 0; }
+  dl > div { align-items: baseline; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; padding-block: .8rem; }
+  dt { color: var(--color-muted); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; }
+  dd { font-size: .8rem; font-weight: 700; margin: 0; }
+  .scroll-cue { color: var(--color-muted); display: inline-flex; font-size: .66rem; gap: 1rem; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+  .career-summary { background: var(--color-text); color: white; }
+  .summary-grid { display: grid; gap: 2rem; }
+  .summary-grid .eyebrow { color: var(--color-primary); }
+  .summary-grid h2 { font-size: clamp(3rem, 8vw, 7.5rem); line-height: .92; margin-bottom: 2rem; max-width: 13ch; }
+  .summary-grid > div > p { color: rgba(255,255,255,.62); font-size: clamp(1rem, 2vw, 1.25rem); max-width: 43rem; }
+  .strengths-section { background: var(--color-bg); }
+  .strength-grid { display: grid; margin-top: clamp(3rem, 7vw, 6rem); }
+  .strength-grid article { border-top: 1px solid var(--color-border); padding: 1.5rem 0 2rem; }
+  .strength-grid article > span { color: var(--color-accent); font-size: .65rem; }
+  .strength-grid h3 { font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.05; margin: 1.7rem 0 .9rem; }
+  .strength-grid p { color: var(--color-muted); font-size: .9rem; margin-bottom: 0; max-width: 24rem; }
+  .projects-section { background: color-mix(in srgb, var(--color-secondary) 34%, var(--color-bg)); }
+  .projects-grid { display: grid; gap: 1rem; margin-top: clamp(3rem, 7vw, 6rem); }
+  .section-action { display: flex; justify-content: flex-end; margin-top: 2rem; }
+  .experience-section { background: var(--color-bg); }
+  .timeline-wrap { margin-top: clamp(4rem, 8vw, 7rem); }
+  .stack-section { background: var(--color-card); }
+  .skills-grid { display: grid; gap: 3rem 1.5rem; margin-top: clamp(3rem, 7vw, 6rem); }
+  @media (min-width: 700px) { .strength-grid { grid-template-columns: repeat(2, 1fr); } .strength-grid article { padding-right: 2rem; } .projects-grid { grid-template-columns: repeat(2, 1fr); } .projects-grid > :last-child { grid-column: 1 / -1; } .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.4fr) minmax(18rem, .6fr); } .summary-grid { grid-template-columns: .35fr 1.65fr; } .strength-grid { grid-template-columns: repeat(3, 1fr); } .strength-grid article { min-height: 17rem; } .projects-grid { grid-template-columns: repeat(3, 1fr); } .projects-grid > :last-child { grid-column: auto; } }
+</style>

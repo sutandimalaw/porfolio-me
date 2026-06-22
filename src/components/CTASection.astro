@@ -1,0 +1,40 @@
+---
+import Container from './Container.astro';
+import Button from './Button.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+  buttonLabel?: string;
+  href?: string;
+}
+
+const {
+  title = 'Looking for a senior frontend engineer?',
+  text = 'I’m open to senior frontend, lead frontend, and full-stack opportunities involving React, TypeScript, architecture, and enterprise web applications.',
+  buttonLabel = 'Contact me',
+  href = '/contact',
+} = Astro.props;
+---
+
+<section class="cta-section section-space">
+  <Container>
+    <div class="cta-frame">
+      <span class="cta-index">06 / Let’s work together</span>
+      <div>
+        <h2 class="display-type">{title}</h2>
+        <p>{text}</p>
+      </div>
+      <Button {href}>{buttonLabel}</Button>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .cta-section { background: var(--color-secondary); }
+  .cta-frame { align-items: start; border-bottom: 1px solid var(--color-accent); border-top: 1px solid var(--color-accent); display: grid; gap: 2rem; padding-block: clamp(2rem, 5vw, 4rem); }
+  .cta-index { color: var(--color-accent); font-size: .67rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+  h2 { font-size: clamp(2.6rem, 7vw, 6.5rem); line-height: .95; margin-bottom: 1.3rem; max-width: 12ch; }
+  p { color: var(--color-muted); margin-bottom: 0; max-width: 42rem; }
+  @media (min-width: 900px) { .cta-frame { align-items: end; grid-template-columns: .35fr 1.25fr auto; } }
+</style>

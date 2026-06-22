@@ -1,0 +1,36 @@
+---
+import Container from './Container.astro';
+import { site } from '../data/site';
+---
+
+<footer class="site-footer">
+  <Container>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-name display-type">{site.name}</p>
+        <p>{site.role}<br />{site.location}</p>
+      </div>
+      <div class="footer-links" aria-label="Social links">
+        <a href={`mailto:${site.email}`}>Email</a>
+        {site.social.linkedin ? <a href={site.social.linkedin}>LinkedIn</a> : <span>LinkedIn — soon</span>}
+        {site.social.github ? <a href={site.social.github}>GitHub</a> : <span>GitHub — soon</span>}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span>Built with Astro · Designed with restraint</span>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-text); color: var(--color-bg); padding-block: clamp(3.5rem, 7vw, 6rem) 2rem; }
+  .footer-grid { display: grid; gap: 3rem; grid-template-columns: 1fr; }
+  .footer-name { font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 1; margin-bottom: 1.2rem; }
+  .footer-grid p:not(.footer-name) { color: color-mix(in srgb, var(--color-bg) 68%, transparent); margin-bottom: 0; }
+  .footer-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-links a, .footer-links span { color: var(--color-bg); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .footer-links span { opacity: 0.48; }
+  .footer-bottom { border-top: 1px solid rgba(247,247,242,.16); color: rgba(247,247,242,.55); display: flex; flex-direction: column; font-size: 0.68rem; gap: 0.35rem; justify-content: space-between; letter-spacing: 0.06em; margin-top: 4rem; padding-top: 1.25rem; text-transform: uppercase; }
+  @media (min-width: 700px) { .footer-grid { grid-template-columns: 1.5fr .5fr; } .footer-bottom { flex-direction: row; } }
+</style>

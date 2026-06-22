@@ -1,0 +1,19 @@
+---
+export interface Props {
+  class?: string;
+  as?: 'div' | 'section';
+}
+
+const { class: className = '', as: Tag = 'div' } = Astro.props;
+---
+
+<Tag class:list={['container-shell', className]}><slot /></Tag>
+
+<style>
+  .container-shell {
+    margin-inline: auto;
+    max-width: var(--container);
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    width: 100%;
+  }
+</style>

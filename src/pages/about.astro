@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CTASection from '../components/CTASection.astro';
+
+const principles = [
+  ['01', 'Build simple before complex', 'Start with clear boundaries and the smallest structure that solves the real problem.'],
+  ['02', 'Make UI maintainable', 'A strong interface should remain understandable when requirements and teams change.'],
+  ['03', 'Optimize real bottlenecks', 'Measure behavior first, then apply focused performance techniques where they matter.'],
+  ['04', 'Keep components focused', 'Smaller responsibilities make code easier to review, test, and evolve.'],
+  ['05', 'Communicate clearly', 'Good delivery depends on shared understanding across product, QA, backend, and frontend.'],
+  ['06', 'Solve business problems', 'Technology choices should support users and operations—not simply follow trends.'],
+];
+---
+
+<BaseLayout title="About — Sutandi Azhari" description="About Sutandi Azhari’s frontend engineering philosophy, leadership style, and career direction.">
+  <PageHero number="03" eyebrow="About" title="Practical engineering, thoughtfully led." intro="I care about software that serves real work: clear interfaces, dependable systems, and teams that can keep improving what they build." />
+
+  <section class="section-space story-section">
+    <Container>
+      <div class="story-grid">
+        <div class="story-label"><span class="eyebrow">A short story</span><span>Bekasi / Indonesia</span></div>
+        <div class="story-copy">
+          <p class="display-type">I’m a software engineer based in Bekasi, Indonesia, with a strong focus on frontend engineering.</p>
+          <p>Over the years, I’ve worked on fintech and enterprise applications, and recently I’ve been leading frontend delivery for a large automotive enterprise platform. I enjoy solving practical UI problems, improving performance, structuring codebases, and helping teams deliver maintainable software.</p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="section-space philosophy-section">
+    <Container>
+      <SectionHeading number="01" eyebrow="Principles" title="How I approach engineering." />
+      <div class="principle-grid">
+        {principles.map(([number, title, text]) => (
+          <article><span>{number}</span><h3 class="display-type">{title}</h3><p>{text}</p></article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="section-space leadership-section">
+    <Container>
+      <SectionHeading number="02" eyebrow="Leadership" title="Clarity creates momentum." />
+      <div class="leadership-grid">
+        <p class="display-type">My leadership style is hands-on, calm, and built around making the work clearer.</p>
+        <div>
+          <p>I break requirements into understandable tasks, create room for engineers to own their work, and use code review as a way to improve both the product and the team’s shared standards.</p>
+          <p>I value early coordination with product, QA, and backend teams. It is usually cheaper to resolve ambiguity together than to polish the wrong implementation later.</p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="section-space direction-section">
+    <Container>
+      <p class="eyebrow">Current direction</p>
+      <h2 class="display-type">Senior frontend. Frontend leadership. Practical full-stack work.</h2>
+      <p>I’m looking for opportunities where React, TypeScript, architecture, performance, and thoughtful delivery can have visible product impact—whether remote, through relocation, or in focused freelance collaboration.</p>
+    </Container>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .story-grid { display: grid; gap: 3rem; }
+  .story-label { align-items: flex-start; border-top: 1px solid var(--color-primary); color: var(--color-muted); display: flex; flex-direction: column; font-size: .7rem; gap: .6rem; letter-spacing: .08em; padding-top: 1rem; text-transform: uppercase; }
+  .story-copy { max-width: 54rem; }
+  .story-copy .display-type { font-size: clamp(2.7rem, 6vw, 5.5rem); line-height: 1; }
+  .story-copy > p:last-child { color: var(--color-muted); font-size: 1.1rem; max-width: 43rem; }
+  .philosophy-section { background: var(--color-card); }
+  .principle-grid { display: grid; margin-top: 4rem; }
+  .principle-grid article { border-top: 1px solid var(--color-border); padding: 1.4rem 0 2.2rem; }
+  .principle-grid article > span { color: var(--color-accent); font-size: .65rem; }
+  .principle-grid h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.05; margin: 1.4rem 0 .9rem; }
+  .principle-grid p { color: var(--color-muted); font-size: .9rem; margin-bottom: 0; }
+  .leadership-section { background: color-mix(in srgb, var(--color-secondary) 42%, var(--color-bg)); }
+  .leadership-grid { display: grid; gap: 2.5rem; margin-top: 4rem; }
+  .leadership-grid > p { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1; }
+  .leadership-grid > div { color: var(--color-muted); font-size: 1.05rem; }
+  .direction-section { background: var(--color-text); color: white; }
+  .direction-section .eyebrow { color: var(--color-primary); }
+  .direction-section h2 { font-size: clamp(3rem, 8vw, 7.5rem); line-height: .92; margin: 2rem 0; max-width: 13ch; }
+  .direction-section > :global(.container-shell) > p:last-child { color: rgba(255,255,255,.62); max-width: 43rem; }
+  @media (min-width: 800px) { .story-grid { grid-template-columns: .45fr 1.55fr; } .principle-grid { grid-template-columns: repeat(3, 1fr); } .principle-grid article { padding-right: 2rem; } .leadership-grid { grid-template-columns: 1fr 1fr; } }
+</style>

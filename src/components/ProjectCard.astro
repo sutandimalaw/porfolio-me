@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Badge from './Badge.astro';
+import Card from './Card.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index?: number;
+}
+
+const { project, index = project.data.order } = Astro.props;
+---
+
+<Card as="article" class="project-card">
+  <div class="card-top">
+    <span class="project-number">0{index}</span>
+    <Badge tone="outline">{project.data.category}</Badge>
+  </div>
+  <div class="card-copy">
+    <p class="project-role">{project.data.role}</p>
+    <h3 class="display-type"><a href={`/projects/${project.data.slug}`}>{project.data.title}</a></h3>
+    <p>{project.data.description}</p>
+  </div>
+  <ul class="tech-list" aria-label="Technology stack">
+    {project.data.techStack.slice(0, 5).map((tech) => <li>{tech}</li>)}
+  </ul>
+  <a class="project-link" href={`/projects/${project.data.slug}`} aria-label={`Read case study: ${project.data.title}`}>
+    View case study <span aria-hidden="true">↗</span>
+  </a>
+</Card>
+
+<style>
+  :global(.project-card) { display: flex; flex-direction: column; min-height: 100%; overflow: hidden; padding: clamp(1.35rem, 3vw, 2rem); position: relative; transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease; }
+  :global(.project-card:hover) { border-color: var(--color-primary); box-shadow: var(--shadow-soft); transform: translateY(-5px); }
+  .card-top { align-items: center; display: flex; justify-content: space-between; }
+  .project-number { color: var(--color-muted); font-family: var(--font-display); font-size: 0.8rem; }
+  .card-copy { padding-block: clamp(2.5rem, 6vw, 4.5rem) 1.5rem; }
+  .project-role { color: var(--color-accent); font-size: 0.68rem; font-weight: 750; letter-spacing: 0.1em; margin-bottom: 0.8rem; text-transform: uppercase; }
+  h3 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.02; margin-bottom: 1.2rem; }
+  h3 a { text-decoration: none; }
+  .card-copy > p:last-child { color: var(--color-muted); margin-bottom: 0; }
+  .tech-list { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: auto 0 1.6rem; padding: 0; }
+  .tech-list li { background: var(--color-bg); border-radius: 999px; color: var(--color-muted); font-size: 0.66rem; padding: 0.42rem 0.65rem; }
+  .project-link { align-items: center; border-top: 1px solid var(--color-border); display: flex; font-size: 0.72rem; font-weight: 760; justify-content: space-between; letter-spacing: 0.09em; padding-top: 1.15rem; text-decoration: none; text-transform: uppercase; }
+</style>

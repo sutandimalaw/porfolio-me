@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ThemeColorBackground from '../components/ThemeColorBackground.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  bodyClass?: string;
+}
+
+const { title, description, canonical, bodyClass = '' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <SEO {title} {description} {canonical} />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <ThemeColorBackground />
+    <Header />
+    <main id="main-content"><slot /></main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  .skip-link {
+    background: var(--color-text);
+    color: white;
+    left: 1rem;
+    padding: 0.8rem 1rem;
+    position: fixed;
+    top: -5rem;
+    z-index: 100;
+  }
+  .skip-link:focus { top: 1rem; }
+</style>

@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+
+const contacts = [
+  { number: '01', label: 'Email', value: site.email, href: `mailto:${site.email}`, note: 'Best for opportunities and project inquiries.' },
+  { number: '02', label: 'LinkedIn', value: site.social.linkedin ?? 'Link coming soon', href: site.social.linkedin, note: 'Professional profile and career updates.' },
+  { number: '03', label: 'GitHub', value: site.social.github ?? 'Link coming soon', href: site.social.github, note: 'Code and public engineering work.' },
+  { number: '04', label: 'Location', value: site.location, href: null, note: 'Open to remote work and relocation.' },
+];
+---
+
+<BaseLayout title="Contact — Sutandi Azhari" description="Contact Sutandi Azhari for senior frontend, lead frontend, full-stack, remote, relocation, and freelance opportunities.">
+  <PageHero number="04" eyebrow="Contact" title="Let’s build something dependable." intro="For senior frontend roles, frontend leadership, architecture work, or focused product collaboration—email is the best place to start." />
+
+  <section class="section-space contact-section">
+    <Container>
+      <div class="contact-lead">
+        <p class="eyebrow">Start a conversation</p>
+        <h2 class="display-type">Good products begin with a clear conversation.</h2>
+        <Button href={`mailto:${site.email}`}>Email me</Button>
+      </div>
+      <div class="contact-list">
+        {contacts.map((contact) => (
+          <article>
+            <span>{contact.number}</span>
+            <div><p class="label">{contact.label}</p><p class="note">{contact.note}</p></div>
+            {contact.href ? <a href={contact.href}>{contact.value} <span aria-hidden="true">↗</span></a> : <p class="value muted">{contact.value}</p>}
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="availability-section section-space">
+    <Container>
+      <p class="eyebrow">Availability</p>
+      <p class="display-type">{site.availability}</p>
+      <div class="availability-tags"><span>Senior Frontend</span><span>Lead Frontend</span><span>Full-stack</span><span>Remote</span><span>Relocation</span><span>Freelance</span></div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-section { background: var(--color-card); }
+  .contact-lead { display: grid; gap: 1.5rem; margin-bottom: clamp(4rem, 8vw, 8rem); }
+  .contact-lead h2 { font-size: clamp(3rem, 8vw, 7rem); line-height: .92; margin: 0; max-width: 12ch; }
+  .contact-lead :global(.button) { justify-self: start; }
+  .contact-list { border-bottom: 1px solid var(--color-border); }
+  .contact-list article { align-items: start; border-top: 1px solid var(--color-border); display: grid; gap: 1rem; grid-template-columns: 2rem 1fr; padding-block: 1.4rem; }
+  .contact-list article > span { color: var(--color-muted); font-family: var(--font-display); font-size: .75rem; }
+  .label { font-size: .7rem; font-weight: 760; letter-spacing: .1em; margin-bottom: .25rem; text-transform: uppercase; }
+  .note { color: var(--color-muted); font-size: .78rem; margin-bottom: 0; }
+  .value, .contact-list a { font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 2rem); grid-column: 2; text-decoration: none; }
+  .muted { color: var(--color-muted); }
+  .availability-section { background: var(--color-secondary); }
+  .availability-section .display-type { font-size: clamp(2.8rem, 7vw, 6rem); line-height: .97; margin: 2rem 0; max-width: 13ch; }
+  .availability-tags { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .availability-tags span { border: 1px solid var(--color-accent); border-radius: 999px; color: var(--color-accent-deep); font-size: .7rem; letter-spacing: .07em; padding: .55rem .8rem; text-transform: uppercase; }
+  @media (min-width: 750px) { .contact-lead { align-items: end; grid-template-columns: .35fr 1.4fr auto; } .contact-list article { align-items: center; grid-template-columns: 3rem .8fr 1.2fr; } .value, .contact-list a { grid-column: 3; justify-self: end; text-align: right; } }
+</style>

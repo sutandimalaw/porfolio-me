@@ -1,0 +1,21 @@
+---
+import type { SkillGroupData } from '../data/skills';
+
+interface Props { group: SkillGroupData; }
+const { group } = Astro.props;
+---
+
+<section class="skill-group">
+  <header><span>{group.number}</span><h3>{group.label}</h3></header>
+  <ul>{group.skills.map((skill) => <li>{skill}</li>)}</ul>
+</section>
+
+<style>
+  .skill-group { border-top: 1px solid var(--color-primary); padding-top: 1rem; }
+  header { align-items: baseline; display: flex; gap: 0.8rem; }
+  header span { color: var(--color-muted); font-family: var(--font-display); font-size: 0.74rem; }
+  h3 { font-size: 0.74rem; letter-spacing: 0.11em; margin-bottom: 1.25rem; text-transform: uppercase; }
+  ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; list-style: none; margin: 0; padding: 0; }
+  li { color: var(--color-muted); font-size: 0.88rem; }
+  li:not(:last-child)::after { color: var(--color-primary); content: ' /'; margin-left: 1rem; }
+</style>

@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CTASection from '../../components/CTASection.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Projects — Sutandi Azhari" description="Selected enterprise, community, marketplace, and frontend performance projects by Sutandi Azhari.">
+  <PageHero number="02" eyebrow="Projects" title="Work shaped around real problems." intro="Selected work across enterprise platforms, community products, local commerce, and frontend performance engineering." />
+  <section class="section-space">
+    <Container>
+      <div class="project-intro">
+        <p class="eyebrow">Project index</p>
+        <p>{projects.length} selected projects · Enterprise, product building, and frontend engineering.</p>
+      </div>
+      <div class="project-grid">{projects.map((project, index) => <ProjectCard {project} index={index + 1} />)}</div>
+    </Container>
+  </section>
+  <CTASection title="Have a complex frontend problem?" text="I’m interested in enterprise products, frontend architecture, performance work, and practical full-stack opportunities." />
+</BaseLayout>
+
+<style>
+  .project-intro { align-items: baseline; border-bottom: 1px solid var(--color-border); display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding-bottom: 1rem; }
+  .project-intro p { margin-bottom: 0; }
+  .project-intro > p:last-child { color: var(--color-muted); font-size: .8rem; }
+  .project-grid { display: grid; gap: 1rem; margin-top: 2rem; }
+  @media (min-width: 750px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

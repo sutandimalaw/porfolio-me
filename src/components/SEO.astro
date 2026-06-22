@@ -1,0 +1,43 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title = `${site.name} — ${site.roleShort}`,
+  description = site.description,
+  canonical = new URL(Astro.url.pathname, site.canonicalUrl).toString(),
+} = Astro.props;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.roleShort,
+  url: site.canonicalUrl,
+  email: `mailto:${site.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Bekasi',
+    addressCountry: 'ID',
+  },
+  knowsAbout: ['React', 'TypeScript', 'Frontend architecture', 'GraphQL', 'Web performance'],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={site.name} />
+<meta name="twitter:card" content="summary" />
+<meta name="theme-color" content="#F7F7F2" />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />

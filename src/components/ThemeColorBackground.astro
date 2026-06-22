@@ -1,0 +1,13 @@
+<div class="theme-background" aria-hidden="true">
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+  <div class="grain"></div>
+</div>
+
+<style>
+  .theme-background { inset: 0; overflow: hidden; pointer-events: none; position: fixed; z-index: -1; }
+  .orb { border-radius: 999px; filter: blur(2px); opacity: 0.5; position: absolute; }
+  .orb-one { background: var(--color-secondary); height: 26rem; right: -12rem; top: 8rem; width: 26rem; }
+  .orb-two { background: color-mix(in srgb, var(--color-primary) 45%, transparent); bottom: 3rem; height: 18rem; left: -9rem; width: 18rem; }
+  .grain { background-image: radial-gradient(rgba(31, 41, 51, 0.05) 0.6px, transparent 0.6px); background-size: 6px 6px; inset: 0; opacity: 0.18; position: absolute; }
+</style>

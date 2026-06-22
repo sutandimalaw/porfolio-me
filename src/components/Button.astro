@@ -1,0 +1,58 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'text';
+  class?: string;
+  ariaLabel?: string;
+  disabled?: boolean;
+}
+
+const {
+  href,
+  variant = 'primary',
+  class: className = '',
+  ariaLabel,
+  disabled = false,
+} = Astro.props;
+const classes = ['button', `button--${variant}`, className];
+---
+
+{href && !disabled ? (
+  <a class:list={classes} href={href} aria-label={ariaLabel}>
+    <slot />
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+) : (
+  <span class:list={[...classes, disabled && 'button--disabled']} aria-disabled={disabled ? 'true' : undefined}>
+    <slot />
+  </span>
+)}
+
+<style>
+  .button {
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: 0.77rem;
+    font-weight: 760;
+    gap: 0.75rem;
+    justify-content: center;
+    letter-spacing: 0.075em;
+    line-height: 1;
+    min-height: 3rem;
+    padding: 0.9rem 1.15rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+  .button:hover { transform: translateY(-2px); }
+  .button--primary { background: var(--color-accent); color: white; }
+  .button--primary:hover { background: var(--color-accent-deep); }
+  .button--secondary { background: transparent; border-color: var(--color-accent); color: var(--color-accent-deep); }
+  .button--secondary:hover { background: var(--color-secondary); }
+  .button--text { border-radius: 0; color: var(--color-accent-deep); min-height: auto; padding: 0.4rem 0; }
+  .button--disabled { cursor: not-allowed; opacity: 0.62; transform: none; }
+  .arrow { font-size: 1rem; font-weight: 400; transition: transform 180ms ease; }
+  .button:hover .arrow { transform: translate(2px, -2px); }
+</style>

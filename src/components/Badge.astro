@@ -1,0 +1,28 @@
+---
+interface Props {
+  tone?: 'sage' | 'outline' | 'dark';
+  class?: string;
+}
+
+const { tone = 'sage', class: className = '' } = Astro.props;
+---
+
+<span class:list={['badge', `badge--${tone}`, className]}><slot /></span>
+
+<style>
+  .badge {
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: 0.69rem;
+    font-weight: 750;
+    letter-spacing: 0.075em;
+    line-height: 1;
+    padding: 0.62rem 0.8rem;
+    text-transform: uppercase;
+  }
+  .badge--sage { background: color-mix(in srgb, var(--color-primary) 48%, white); color: var(--color-accent-deep); }
+  .badge--outline { border-color: var(--color-border); color: var(--color-muted); }
+  .badge--dark { background: var(--color-text); color: var(--color-bg); }
+</style>

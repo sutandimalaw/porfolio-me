@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import SkillGroup from '../components/SkillGroup.astro';
+import { skillGroups } from '../data/skills';
+import { experiences } from '../data/experience';
+import { site } from '../data/site';
+
+const achievements = experiences.flatMap((experience) => experience.achievements);
+---
+
+<BaseLayout title={`Resume — ${site.name}`} description={`Online resume of ${site.name}, Senior Frontend Engineer and frontend lead.`} bodyClass="resume-page">
+  <PageHero number="01" eyebrow="Resume" title="Experience, craft, and leadership." intro="A frontend-focused software engineer with 8+ years of experience building enterprise products and helping teams deliver maintainable software." />
+
+  <div class="resume-actions print-hidden">
+    <Container class="action-inner">
+      {site.cvUrl ? <Button href={site.cvUrl}>Download CV</Button> : <Button disabled>CV available on request</Button>}
+      <Button href="/contact" variant="secondary">Contact me</Button>
+    </Container>
+  </div>
+
+  <section class="section-space">
+    <Container>
+      <SectionHeading number="01" eyebrow="Profile" title="Professional summary" />
+      <div class="resume-copy">
+        <p>Sutandi Azhari is a software engineer with 8+ years of experience, currently focused on frontend engineering and frontend leadership. He has worked on large-scale enterprise applications, particularly in automotive and fintech.</p>
+        <p>His strengths include React.js, TypeScript, frontend architecture, performance optimization, GraphQL integration, code review, task breakdown, mentoring junior developers, and collaborating with product managers, QA, backend engineers, and stakeholders.</p>
+      </div>
+    </Container>
+  </section>
+
+  <section class="section-space resume-tint">
+    <Container>
+      <SectionHeading number="02" eyebrow="Career" title="Work experience" />
+      <div class="resume-timeline"><ExperienceTimeline detailed /></div>
+    </Container>
+  </section>
+
+  <section class="section-space">
+    <Container>
+      <SectionHeading number="03" eyebrow="Capabilities" title="Technical skills" />
+      <div class="resume-skills">{skillGroups.map((group) => <SkillGroup {group} />)}</div>
+    </Container>
+  </section>
+
+  <section class="section-space resume-dark">
+    <Container>
+      <SectionHeading number="04" eyebrow="Impact" title="Selected achievements" />
+      <ol class="achievement-list">
+        {achievements.map((achievement, index) => <li><span>0{index + 1}</span><p>{achievement}</p></li>)}
+      </ol>
+    </Container>
+  </section>
+
+  <section class="section-space">
+    <Container>
+      <SectionHeading number="05" eyebrow="Education" title="Education & continued learning" />
+      <div class="education-note">
+        <p>Formal education details are available on request.</p>
+        <p>Professional development continues through hands-on product delivery, architecture work, technical documentation, code review, and ongoing exploration of frontend testing and performance practices.</p>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .resume-actions { background: var(--color-card); border-bottom: 1px solid var(--color-border); position: sticky; top: 5rem; z-index: 20; }
+  :global(.action-inner) { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; padding-block: .8rem; }
+  .resume-copy, .education-note { color: var(--color-muted); font-size: clamp(1.1rem, 2vw, 1.4rem); margin: 3rem 0 0 auto; max-width: 49rem; }
+  .resume-copy p + p, .education-note p + p { margin-top: 1.5rem; }
+  .resume-tint { background: color-mix(in srgb, var(--color-secondary) 34%, var(--color-bg)); }
+  .resume-timeline { margin-top: 4rem; }
+  .resume-skills { display: grid; gap: 3rem 1.5rem; margin-top: 4rem; }
+  .resume-dark { background: var(--color-text); color: white; }
+  .resume-dark :global(.section-heading) { border-color: rgba(181,191,159,.45); }
+  .resume-dark :global(.section-heading h2) { color: white; }
+  .achievement-list { list-style: none; margin: 4rem 0 0; padding: 0; }
+  .achievement-list li { align-items: baseline; border-top: 1px solid rgba(255,255,255,.15); display: grid; gap: 1rem; grid-template-columns: 2rem 1fr; padding-block: 1.2rem; }
+  .achievement-list span { color: var(--color-primary); font-family: var(--font-display); font-size: .8rem; }
+  .achievement-list p { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.2; margin-bottom: 0; }
+  @media (min-width: 700px) { .resume-skills { grid-template-columns: repeat(2, 1fr); } .achievement-list li { grid-template-columns: 5rem 1fr; } }
+  @media print {
+    .resume-actions { display: none; }
+    .resume-dark { background: #fff; color: #111; }
+    .resume-dark :global(.section-heading h2), .achievement-list p { color: #111; }
+    .achievement-list li { border-color: #bbb; }
+  }
+</style>

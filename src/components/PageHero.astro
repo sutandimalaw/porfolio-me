@@ -1,0 +1,32 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  number: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+}
+
+const { number, eyebrow, title, intro } = Astro.props;
+---
+
+<header class="page-hero section-space">
+  <Container>
+    <div class="page-rule"><span>{number}</span><span class="eyebrow">{eyebrow}</span></div>
+    <div class="page-grid">
+      <h1 class="display-type reveal">{title}</h1>
+      <p class="reveal reveal-delay-1">{intro}</p>
+    </div>
+  </Container>
+</header>
+
+<style>
+  .page-hero { background: color-mix(in srgb, var(--color-secondary) 48%, var(--color-bg)); border-bottom: 1px solid var(--color-border); }
+  .page-rule { align-items: baseline; border-top: 1px solid var(--color-primary); display: flex; gap: 1rem; padding-top: 1rem; }
+  .page-rule > span:first-child { color: var(--color-muted); font-family: var(--font-display); font-size: .8rem; }
+  .page-grid { display: grid; gap: 2rem; padding-top: clamp(3rem, 7vw, 6rem); }
+  h1 { font-size: clamp(4.1rem, 12vw, 10rem); line-height: .82; margin: 0; max-width: 9ch; }
+  .page-grid > p { align-self: end; color: var(--color-muted); font-size: clamp(1rem, 1.8vw, 1.22rem); margin-bottom: .4rem; max-width: 39rem; }
+  @media (min-width: 800px) { .page-grid { grid-template-columns: 1.25fr .75fr; } }
+</style>
